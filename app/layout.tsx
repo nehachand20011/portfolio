@@ -1,12 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import "react-toastify/dist/ReactToastify.css";
 
-const jakarta = Plus_Jakarta_Sans({
+// Self-hosted Plus Jakarta Sans (variable, latin subset) so the build never
+// depends on fetching from Google Fonts.
+const jakarta = localFont({
+  src: "./fonts/PlusJakartaSans-latin.woff2",
   variable: "--font-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: "200 800",
+  style: "normal",
+  display: "swap",
 });
 
 // Light is the default. Dark is applied only if the user chose it before.
