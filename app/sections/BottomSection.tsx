@@ -2,7 +2,7 @@
 
 import { GraduationCap, Mail, MapPin, Phone } from "lucide-react";
 import ContactForm from "../components/ContactForm";
-import { education, profile } from "../data/portfolio";
+import {education, profile } from "../data/portfolio";
 
 export default function BottomSection() {
   return (

@@ -2,10 +2,15 @@
 
 import { useState } from "react";
 import { toast } from "react-toastify";
+import emailjs from "@emailjs/browser";
 import { SendIcon } from "./Icons";
 
 type FormData = { name: string; email: string; message: string };
 type FormErrors = Partial<Record<keyof FormData, string>>;
+
+const SERVICE_ID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
+const TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
+const PUBLIC_KEY = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
 
 const ContactForm = () => {
   const [formData, setFormData] = useState<FormData>({
@@ -31,21 +36,24 @@ const ContactForm = () => {
 
     setLoading(true);
     try {
-      const res = await fetch("/api/mail", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
-      const result = await res.json();
+      if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY) {
+        toast.error("Email service is not configured.", { position: "top-center" });
+        return;
+      }
 
-      if (res.ok) {
+      const result = await emailjs.sendForm(
+        SERVICE_ID,
+        TEMPLATE_ID,
+        e.currentTarget,
+        PUBLIC_KEY
+      );
+
+      if (result.status === 200) {
         toast.success("Message sent successfully!", { position: "top-center" });
         setFormData({ name: "", email: "", message: "" });
         setErrors({});
       } else {
-        toast.error(result.error || "Something went wrong!", {
-          position: "top-center",
-        });
+        toast.error("Something went wrong!", { position: "top-center" });
       }
     } catch (err) {
       console.error(err);
@@ -68,6 +76,7 @@ const ContactForm = () => {
         </label>
         <input
           id="name"
+          name="name"
           type="text"
           placeholder="Your Name"
           value={formData.name}
@@ -84,6 +93,7 @@ const ContactForm = () => {
         </label>
         <input
           id="email"
+          name="email"
           type="email"
           placeholder="Your Email"
           value={formData.email}
@@ -100,6 +110,7 @@ const ContactForm = () => {
         </label>
         <textarea
           id="message"
+          name="message"
           rows={2}
           placeholder="Your Message"
           value={formData.message}

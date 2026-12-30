@@ -17,8 +17,8 @@ export const profile = {
     "I build secure, scalable web applications for fintech and enterprise environments.",
   about:
     "I'm a dedicated Software Engineer with expertise in .NET Core, Angular, and modern web technologies. I enjoy solving complex problems, learning new skills, and contributing to meaningful projects.",
-  profileImage: "/projects/profile.png", 
-  workspaceImage: "/projects/workspace.png", 
+  profileImage: "/projects/homeprofile.png", 
+  workspaceImage: "/projects/profileaboutme.png", 
   cvUrl: "/Neha_Chand_CV.pdf",
   email: "nehachand20011@gmail.com",
   phone: "+977 9869913637", 
@@ -81,7 +81,7 @@ export const projects: Project[] = [
     id: 1,
     title: "Fewa Card Portal",
     description: "Credit and debit card management and issuance workflows.",
-    image: "/projects/ccms.png",
+    image: "/projects/ccms1.png",
     features: [
       "Credit and debit card issuance and management",
       "Customer information and card application management",
